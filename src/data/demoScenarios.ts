@@ -1,0 +1,58 @@
+import { DemoScenario } from "@/types/scam";
+
+export const DEMO_SCENARIOS: DemoScenario[] = [
+  {
+    id: "fedex-cbi-digital-arrest",
+    pillLabel: "FedEx → Fake CBI Digital Arrest",
+    title: "FedEx → Fake CBI Digital Arrest",
+    text: "Caller says a FedEx parcel in my name at Mumbai Customs had fake passports and drugs. They transferred me to a 'Mumbai Cyber Cell' CBI officer on WhatsApp video call. He says I am under digital arrest, must keep my camera on, must not tell my family or leave the room, and must transfer ₹4.5 lakh immediately to an 'RBI verification account' to prove my innocence.",
+    callerId: "+91 9820411920",
+    expectedLevel: "SCAM_HIGH_RISK",
+    expectedScoreRange: [90, 100],
+  },
+  {
+    id: "bank-kyc-anydesk-refund",
+    pillLabel: "Bank KYC + AnyDesk Refund",
+    title: "Bank KYC + AnyDesk Refund",
+    text: "Received an urgent call saying my HDFC/SBI bank KYC expires in 10 minutes and my account will be blocked. The caller told me to install AnyDesk QuickSupport from Play Store and approve a ₹1 UPI collect request with my UPI PIN to reactivate my account and receive the verification refund.",
+    callerId: "+91 8104599211",
+    expectedLevel: "SCAM_HIGH_RISK",
+    expectedScoreRange: [88, 100],
+  },
+  {
+    id: "ai-voice-clone-son-custody",
+    pillLabel: "AI Voice-Cloned Son in Custody",
+    title: "AI Voice-Cloned Son in Custody",
+    text: "Got a frantic call from an unknown number sounding exactly like my son crying: 'Papa my phone broke, police arrested me after an accident, please don't tell Mummy, send ₹85,000 by UPI within 5 minutes to this lawyer number or they will lock me up.' When I tried calling his real number, the caller shouted at me not to hang up or call back.",
+    callerId: "+91 7011298432",
+    expectedLevel: "SCAM_HIGH_RISK",
+    expectedScoreRange: [86, 100],
+  },
+  {
+    id: "telegram-task-job-deposit",
+    pillLabel: "Telegram Task Job + Deposit",
+    title: "Telegram Task Job + Deposit",
+    text: "Part-time HR message: Earn ₹3,000/day liking YouTube videos from home! Join our Telegram group @TaskEarnIndia_VIP to start immediately. After 2 small tasks they said I must deposit ₹5,000 to unlock my pending commission and VIP level.",
+    callerId: "+91 9310482719",
+    expectedLevel: "SCAM_HIGH_RISK",
+    expectedScoreRange: [85, 100],
+  },
+  {
+    id: "parcel-on-hold-redelivery-link",
+    pillLabel: "Parcel On Hold — ₹29 Link",
+    title: "Parcel On Hold — ₹29 Redelivery Link",
+    text: "Your courier parcel is on hold due to an incomplete address. Pay a ₹29 redelivery fee at https://bit.ly/indpost-rebook to confirm your slot.",
+    callerId: "+91 9123456780",
+    expectedLevel: "SUSPICIOUS_CAUTION",
+    expectedScoreRange: [55, 70],
+  },
+  {
+    id: "genuine-bank-alert-safe-control",
+    pillLabel: "Genuine Bank Alert (Safe)",
+    title: "Genuine Bank Alert — Safe Control",
+    text: "Your monthly statement for A/c XX4821 is ready on official netbanking. Never share OTP or PIN with anyone.",
+    callerId: "HDFCBK-S",
+    expectedLevel: "LIKELY_SAFE",
+    expectedScoreRange: [0, 25],
+  },
+];

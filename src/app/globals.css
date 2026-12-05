@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --ps-bg: #f8fafc;
+  --ps-card: #ffffff;
+  --ps-border: #e2e8f0;
+  --ps-text: #0f172a;
+  --ps-text-secondary: #475569;
+  --ps-primary: #1d4ed8;
+  --ps-crimson: #b91c1c;
+  --ps-crimson-bg: #fef2f2;
+  --ps-amber: #b45309;
+  --ps-amber-bg: #fffbeb;
+  --ps-emerald: #15803d;
+  --ps-emerald-bg: #f0fdf4;
+  --ps-body-size: 18px;
+  --ps-border-width: 1px;
+}
+
+body {
+  background-color: var(--ps-bg);
+  color: var(--ps-text);
+  font-family:
+    "Inter",
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-size: var(--ps-body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.xl-easy-read {
+  --ps-body-size: 21px;
+  --ps-border: #475569;
+  --ps-text-secondary: #1e293b;
+  --ps-border-width: 2px;
+  font-size: 21px;
+}
+
+body.xl-easy-read .ps-card {
+  border-width: 2px;
+  border-color: #334155;
+}
+
+body.xl-easy-read button,
+body.xl-easy-read a,
+body.xl-easy-read input,
+body.xl-easy-read textarea,
+body.xl-easy-read select {
+  border-width: 2px;
+}
+
+/* Ensure focused elements are never hidden behind sticky header */
+input,
+textarea,
+select,
+button,
+a,
+[tabindex] {
+  scroll-margin-top: 96px;
+}
+
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+body.xl-easy-read :focus-visible {
+  outline: 4px solid #0f172a;
+  outline-offset: 3px;
+}
+
+/* Breathing animation for PausePledge */
+@keyframes ps-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.ps-breathe-circle {
+  animation: ps-breathe 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-breathe-circle {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Clean 1-page Print Styles for Fridge Safety Card & Evidence Summary */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 13pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body.printing-fridge-card main > *:not(.fridge-print-root) {
+    display: none !important;
+  }
+
+  .ps-print-card {
+    border: 2px solid #0f172a !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
